@@ -1,0 +1,9 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.hidden-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
