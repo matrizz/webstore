@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1"
+      type="module"></script>
+    <script defer type="module" src="./scripts/index.js"></script>
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script defer type="module">
+            import dataset from '../dataset/index.js'
+            import { Details } from '../components/Details.js'
+            
+            const id = (new URLSearchParams(window.location.search)).get('id')
+            const item = dataset[id]
+            document.getElementById('detalhes').innerHTML = Details(item.cat, item.name, item.img, item.features, item.description, item.price, id)
+        </script>
+        <title>detalhes</title>
+    </head>
+    <body>
+        <main>
+            <a role="button" href="index.html" class="fixed top-10 left-20 hover:bg-gray-100 px-3 rounded border-transparent hover:border-gray-300/20">
+                <span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </span>
+            </a>
+            <div id="detalhes" class="flex flex flex-col space-y-5 items-center justify-center mt-5">
+
+            </div>
+            <script defer type="module">
+                import { addToCart } from './scripts/index.js'
+
+                const btn = document.getElementById('add_to_cart')                
+                btn.addEventListener('click', () => addToCart(btn.getAttribute('data-id')))
+            </script>
+        </main>
+    </body>
+</html>
